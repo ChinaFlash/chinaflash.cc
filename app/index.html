@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Descarga ChinaFlash</title>
+    <meta name="description" content="ChinaFlash para iPhone y Android: aprende chino con tarjetas, voz nativa y práctica de escritura." />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#faf5ec" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121110" media="(prefers-color-scheme: dark)" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="ChinaFlash · Aprende chino" />
+    <meta property="og:description" content="Actualizado al nuevo HSK 3.0: HSK 1 y HSK 2 en español, con tarjetas, voz nativa y práctica de escritura. Para iPhone y Android." />
+    <meta property="og:image" content="https://chinaflash.cc/img/og.png" />
+    <meta property="og:url" content="https://chinaflash.cc/app/" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.png?v=2" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=2" />
+    
+    <script>
+      (function () {
+        var ua = navigator.userAgent || "";
+        var q = new URLSearchParams(location.search);
+        var ref = document.referrer || "";
+        var src = (q.get("de") || q.get("utm_source") || "").toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 30);
+        if (!src) {
+          if (/Instagram/i.test(ua)) src = "instagram";
+          else if (/FBAN|FBAV|FB_IAB|FBIOS|FB4A/i.test(ua)) src = "facebook";
+          else if (/musical_ly|Bytedance|TikTok|trill_/i.test(ua)) src = "tiktok";
+          else if (/youtube\.com|youtu\.be/i.test(ref)) src = "youtube";
+          else src = "directo";
+        }
+        var ios = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+        var android = !ios && /Android/i.test(ua);
+        var es = /^es\b/i.test(navigator.language || "es");
+        var apple = "https://apps.apple.com/app/id6819200054";
+        var play = "https://play.google.com/store/apps/details?id=com.chinaflash.app&referrer=" +
+          encodeURIComponent("utm_source=" + src + "&utm_medium=enlace&utm_campaign=perfil");
+        window.cfApp = { ios: ios, android: android, es: es, apple: apple, play: play };
+        if (ios || android) document.documentElement.className = "cf-go";
+        else location.replace(es ? "/" : "/en/");
+      })();
+    </script>
+    
+    <style>
+      .splash { min-height: 100vh; min-height: 100svh; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 32px 20px calc(48px + env(safe-area-inset-bottom)); background: #faf5ec; color: #2a211c; text-align: center; }
+      .app-icon { width: 128px; height: 128px; border-radius: 29px; box-shadow: 0 14px 34px rgba(42, 33, 28, 0.22); }
+      .wordmark { margin: 22px 0 0; font: 600 30px/1.1 "Fraunces", Georgia, serif; letter-spacing: -0.01em; }
+      .status { margin: 10px 0 0; font: 16px/1.5 "Nunito", -apple-system, "Segoe UI", Roboto, sans-serif; opacity: 0.72; }
+      .cf-bar { width: 132px; height: 3px; margin-top: 22px; border-radius: 3px; background: rgba(42, 33, 28, 0.12); overflow: hidden; }
+      .cf-bar i { display: block; height: 100%; width: 100%; border-radius: inherit; background: #c8232c; transform-origin: left; transform: scaleX(0.04); }
+      #fallback { margin-top: 28px; width: 100%; max-width: 420px; }
+      #fallback .stores { justify-content: center; }
+      #fallback p { margin: 24px 0 0; }
+      .splash .soon { background: #2a211c; color: #faf5ec; }
+      .splash #w { color: #c8232c; }
+      html:not(.cf-go) .cf-bar { display: none; }
+      .cf-go .app-icon, .cf-go .wordmark { animation: cf-settle 520ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+      .cf-go .wordmark { animation-delay: 60ms; }
+      .cf-go .cf-bar i { animation: cf-fill 1400ms cubic-bezier(0.22, 1, 0.36, 1) 120ms forwards; }
+      .cf-go #fallback { opacity: 0; visibility: hidden; }
+      .cf-go.cf-late #fallback { opacity: 1; visibility: visible; transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1); }
+      .cf-go.cf-late .cf-bar { display: none; }
+      @keyframes cf-settle { from { opacity: 0; transform: scale(0.92); } to { opacity: 1; transform: none; } }
+      @keyframes cf-fill { to { transform: scaleX(1); } }
+      @media (prefers-color-scheme: dark) {
+        .splash { background: #121110; color: #f3ebdd; }
+        .app-icon { box-shadow: 0 14px 34px rgba(0, 0, 0, 0.5); }
+        .cf-bar { background: rgba(243, 235, 221, 0.14); }
+        .cf-bar i { background: #e0473f; }
+        .splash .soon { background: #f3ebdd; color: #121110; }
+        .splash #w { color: #e0473f; }
+      }
+    </style>
+    <script>
+      (function(){var p="auto";try{p=localStorage.getItem("cf-theme")||"auto"}catch(e){}document.documentElement.dataset.theme=/^(papel|tinta|otono|chunjie|porcelana)$/.test(p)?p:(matchMedia("(prefers-color-scheme: dark)").matches?"tinta":"papel")})();
+    </script>
+    <link rel="preload" href="/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/style.css?v=14" />
+  </head>
+  <body>
+    <main class="splash" id="main">
+      <img class="app-icon" src="/img/app-icon.webp" alt="" width="128" height="128" />
+      <p class="wordmark">ChinaFlash</p>
+      <p class="status" id="d" aria-live="polite">Elige tu tienda:</p>
+      <div class="cf-bar" aria-hidden="true"><i></i></div>
+      <div id="fallback">
+        <div class="stores">
+          <a class="soon" id="ap" href="https://apps.apple.com/app/id6819200054"><span class="soon-seal ap" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#000" d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg></span><span><small id="ap-s">Descárgalo en el</small><strong>App Store</strong></span></a>
+          <a class="soon" id="gp" href="https://play.google.com/store/apps/details?id=com.chinaflash.app"><span class="soon-seal gp" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="#4285F4" d="M3.609 1.814 13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92z"/><path fill="#34A853" d="M5.864 2.658 16.802 8.99l-2.303 2.303-8.635-8.635z"/><path fill="#FBBC04" d="m17.698 9.509 2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491z"/><path fill="#EA4335" d="m14.499 12.707 2.302 2.302-10.937 6.333 8.635-8.635z"/></svg></span><span><small id="gp-s">Disponible en</small><strong>Google Play</strong></span></a>
+        </div>
+        <p><a id="w" href="/">Ver la web de ChinaFlash</a></p>
+      </div>
+    </main>
+    
+    <script>
+      (function () {
+        var a = window.cfApp;
+        if (!a) return;
+        var SHOW_MS = 600, LATE_MS = 2600;
+        var root = document.documentElement;
+        var $ = function (id) { return document.getElementById(id); };
+        $("ap").href = a.apple;
+        $("gp").href = a.play;
+        if (a.android) $("gp").parentNode.insertBefore($("gp"), $("ap"));
+        if (!a.es) {
+          root.lang = "en";
+          document.title = "Download ChinaFlash";
+          $("d").textContent = "Choose your store:";
+          $("ap-s").textContent = "Download on the";
+          $("gp-s").textContent = "Get it on";
+          $("w").textContent = "Visit the ChinaFlash website";
+          $("w").href = "/en/";
+        }
+        if (!a.ios && !a.android) return;
+        $("d").textContent = a.es ? (a.ios ? "Abriendo el App Store…" : "Abriendo Google Play…") : "Opening " + (a.ios ? "the App Store" : "Google Play") + "…";
+        var late = function () {
+          root.classList.add("cf-late");
+          $("d").textContent = a.es ? "¿No se ha abierto " + (a.ios ? "el App Store" : "Google Play") + "? Toca tu tienda:" : "Didn't " + (a.ios ? "the App Store" : "Google Play") + " open? Tap your store:";
+        };
+        var go = function () {
+          location.replace(a.ios ? a.apple : a.play);
+          setTimeout(late, LATE_MS);
+        };
+        setTimeout(go, SHOW_MS);
+        addEventListener("pageshow", function (e) { if (e.persisted) late(); });
+      })();
+    </script>
+  </body>
+</html>
